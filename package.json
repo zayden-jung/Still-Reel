@@ -1,0 +1,36 @@
+{
+  "name": "still-reel",
+  "version": "0.3.14",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "npm run check && node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "package": "npm run build && python3 scripts/package_release.py",
+    "test": "npm run build && npm run test:unit && npm run test:packaging && npm run test:modules && npm run test:browser",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:packaging": "python3 -m unittest discover -s tests -p test_release_package.py",
+    "test:modules": "node --test --test-concurrency=1 tests/browser/exporter.mjs tests/browser/media.mjs tests/browser/images.mjs tests/browser/library.mjs tests/browser/post.mjs tests/browser/remux.mjs tests/browser/sites.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser/extension.mjs tests/browser/downloads.mjs tests/browser/bilibili.mjs tests/browser/pinterest.mjs"
+  },
+  "dependencies": {
+    "googlevideo": "5.2.0",
+    "lucide-react": "^1.91.0",
+    "mediabunny": "^1.66.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "@types/chrome": "^0.3.10",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.28.0",
+    "playwright": "^1.58.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,44 @@
+name: Pull request checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test Chrome extension
+    if: github.server_url == 'https://github.com'
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      STILL_REEL_LONG_TEST: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check Chrome and FFmpeg
+        run: |
+          if [[ ! -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]]; then
+            brew install --cask google-chrome
+          fi
+          if ! command -v ffmpeg > /dev/null; then
+            brew install ffmpeg
+          fi
+          "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --version
+          ffmpeg -hide_banner -encoders > "${RUNNER_TEMP}/still-reel-encoders"
+          for encoder in libx264 libvpx-vp9 libsvtav1 libopus; do
+            grep -qw "$encoder" "${RUNNER_TEMP}/still-reel-encoders"
+          done
+      - run: npm ci
+      - run: npm test

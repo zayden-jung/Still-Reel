@@ -1,0 +1,117 @@
+{
+  "manifest_version": 3,
+  "message_serialization": "structured_clone",
+  "name": "__MSG_name__",
+  "version": "0.3.14",
+  "host_permissions": [
+    "https://*.googlevideo.com/*", "https://www.youtube.com/*", "https://youtube.com/*", "https://video.twimg.com/*",
+    "https://video-s.twimg.com/*", "https://cdn.syndication.twimg.com/*",
+    "https://x.com/*", "https://www.x.com/*", "https://twitter.com/*", "https://www.twitter.com/*",
+    "https://www.bilibili.com/*", "https://*.bilivideo.com/*", "https://*.bilivideo.cn/*",
+    "https://upos-hz-mirrorakam.akamaized.net/*", "https://www.pinterest.com/*", "https://v1.pinimg.com/*"
+  ],
+  "description": "__MSG_description__",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "__MSG_name__",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "default_popup": "popup.html?quick"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.pinterest.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.bilibili.com/video/*"],
+      "js": ["bilibili.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.bilibili.com/video/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*"
+      ],
+      "js": [
+        "youtube.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*"
+      ],
+      "js": [
+        "buffer.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*"
+      ],
+      "js": ["x.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "default_locale": "en",
+  "permissions": [
+    "storage",
+    "alarms",
+    "offscreen",
+    "webRequest",
+    "declarativeNetRequestWithHostAccess",
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "downloads.js"
+  }
+}
